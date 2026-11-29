@@ -1,0 +1,9 @@
+{
+  "name": "Electronic Devices & Circuits I Lab",
+  "short_name": "EDC I Lab",
+  "description": "Interactive circuits, simulations and 3D visuals for Electronic Devices & Circuits I (EEE 242)",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0A1119",
+  "theme_color": "#0A1119"
+}
