@@ -1,91 +1,112 @@
-# Electronic Devices & Circuits I Lab
+# ⚡ Electronic Devices & Circuits I Lab
 
-An interactive laboratory companion for **EEE 242 — Electronic Devices & Circuits I**. Explore diode circuits, change component values, watch the mathematics update in real time, and see the components assembled as detailed three-dimensional bench parts.
+### Electronics, understood by doing.
 
-**Live site:** [sudoguy47.github.io/Electronic-Devices-Circuits-I-Lab](https://sudoguy47.github.io/Electronic-Devices-Circuits-I-Lab/)
+Most students read about circuits. Here, you **play** with them.
 
-### Immersive homepage
+Change a resistor value and watch the waveform respond. Slide a voltage up and see exactly when the diode starts conducting. Break things safely, retry instantly, and connect every formula to something you can actually see moving — no hardware, no risk, no waiting for a lab slot.
 
-`index.html` is a standalone scroll-driven showcase that links into the existing laboratory application at `app.html#/…` (the original app bundle and all its routes are unchanged).
+**[▶ Open the Live Lab](https://sudoguy47.github.io/Electronic-Devices-Circuits-I-Lab/)** — free, instant, works on your phone.
 
-Run locally with SPA-friendly serving:
+---
+
+## Why students love it
+
+✓ **Learn by doing, not just reading** — every circuit is interactive. You change the values, the circuit answers back immediately.
+
+✓ **No fear, no damage** — experiment freely. Wrong values can't burn anything here; they just teach you faster.
+
+✓ **Theory stops feeling abstract** — formulas sit right beside the circuit they describe, so math and hardware finally click together.
+
+✓ **Walk into the lab already confident** — you've seen the circuit, tuned it, and measured it before you ever touch real equipment.
+
+✓ **Viva-ready** — procedures, key formulas, component pinouts and working principles are all in one place, ready for last-minute revision.
+
+✓ **Made for your pocket** — full experience on Android phones with thumb-friendly navigation. Revise on the bus, prepare before class.
+
+---
+
+## The tour
+
+### A laboratory that invites you in
+
+![Homepage hero — Electronics, understood by doing](docs/01-hero.jpg)
+
+A scroll through the platform like a product showcase: what it is, why it matters, and where to start — in under a minute.
+
+### Every lab, presented like it matters
+
+![Lab showcase — I-V Characteristics of Si Diode with key formula](docs/02-labs.jpg)
+
+Five experiments, each with its own spotlight: the idea, the numbers, and the one formula you must remember — front and center.
+
+### Concepts that finally make sense
+
+![Concepts — p-n junction and depletion region with Shockley equation](docs/03-concepts.jpg)
+
+The physics behind the waveforms: junctions, biasing, ripple, clipping and clamping — explained one clear topic at a time, with the math right there.
+
+### Simulation that responds to your touch
+
+![Simulation bench — full-wave bridge with live waveform](docs/04-simulation.jpg)
+
+This is your playground. Adjust peak voltage, frequency or capacitance and watch output, ripple and measurements update in real time.
+
+### A path from curious to exam-ready
+
+![Learning journey — follow the signal path](docs/05-journey.jpg)
+
+Discover → understand → explore → experiment → analyze → viva. One guided path, no confusion about what to do next.
+
+### Inside the lab
+
+![Lab index — all five experiments](docs/07-lab-index.jpg)
+
+Pick an experiment and everything opens up: live simulation, circuit diagram, working principle, theory and the lab sheet — together.
+
+![Experiment bench — full-wave bridge rectifier simulator](docs/08-experiment.jpg)
+
+Power on/off, tap any component to inspect it, compare theory against the simulated reading, and record your observations — saved automatically.
+
+### Understand the Circuit. Experience the Science.
+
+![Final call to action](docs/06-final.jpg)
+
+---
+
+## The five labs
+
+| Lab | What you'll experience |
+| --- | --- |
+| **01 · I–V Characteristics of a Si Diode** | Sweep the voltage and watch current stay silent… then surge at the knee. See the Shockley curve draw itself live. |
+| **02 · Half-Wave Rectifier** | Half the sine wave disappears — then a capacitor smooths what's left. Feel ripple shrink as you grow the capacitor. |
+| **03 · Full-Wave Bridge Rectifier** | Both halves put to work. The bridge flips the negative half up; ripple doubles in frequency and halves in pain. |
+| **04 · Clipper Circuits** | Slice a waveform at exactly the level you choose. Positive, negative and double-ended limiting, tuned by you. |
+| **05 · Clamper Circuits** | The waveform keeps its shape but its baseline shifts — DC restoration you can watch happen. |
+
+Plus: a **component library** (symbols, pinouts & working principles for all 8 bench parts), **lab manuals & report guidance**, **auto-saved observation tables**, and a **3D bench view** with current flowing through the wires.
+
+---
+
+## Made for
+
+- 🎓 Students preparing for lab exams, practicals and vivas
+- 🌱 Beginners who want electronics to *click* before the theory piles up
+- 🔁 Anyone revising the night before — quick, visual, memorable
+
+---
+
+## Try it now
+
+**Live:** [sudoguy47.github.io/Electronic-Devices-Circuits-I-Lab](https://sudoguy47.github.io/Electronic-Devices-Circuits-I-Lab/)
+
+On your own machine:
 
 ```bash
 python serve.py 5173
-# open http://127.0.0.1:5173/
+# then open http://127.0.0.1:5173/
 ```
 
-Design tokens and architectural decisions are documented in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Both entry points share `home/styles/core-tokens.css`; `app.html` layers `home/styles/app-harmony.css` over the compiled lab stylesheet for consistent colors, spacing and touch targets.
-
-The homepage reads `home/data/catalog.js`, generated from the application bundle. After adding a new lab to the app and rebuilding, refresh the catalog with:
-
-```bash
-node home/scripts/sync-data.mjs
-```
-
-Smooth scrolling uses [`lenis`](https://github.com/darkroomengineering/lenis) (`npm install`, then `npm run vendor:lenis` to refresh the vendored static build in `assets/vendor/`). Reduced-motion preferences disable it; native touch momentum is preserved.
-
 ---
 
-## What you can do
-
-- Choose from **five laboratory experiments**: diode I–V characteristics, half-wave rectifier, full-wave bridge rectifier, clipper circuits and clamper circuits.
-- Inspect the **circuit diagram** for each experiment and select any component to read what it does.
-- Switch circuit power **on/off** directly from the schematic card.
-- Adjust voltage, resistance, capacitance, frequency and diode model with **tap-to-expand controls**.
-- Watch an oscilloscope trace that draws like a real meter, with **play/pause and 0.5× / 1× / 2× speed**.
-- Compare **theoretical and simulated** measurements side by side.
-- See the **complete circuit assembled in 3D** on a bench, with animated current flowing through the wires.
-- Browse a **component library** with symbols, pin identification, working principles and specifications.
-- Enter bench readings in **observation tables**, which are saved locally in your browser.
-- Use it comfortably on a phone: the interface becomes compact, with expandable controls and text.
-
----
-
-## Dashboard
-
-![Dashboard of the Electronic Devices & Circuits I Lab](docs/01-dashboard.webp)
-
-## Interactive simulator
-
-![Full-wave bridge rectifier simulation](docs/02-simulator.webp)
-
-## Circuit diagrams
-
-Selectable, labelled schematic from the lab manuals:
-
-![Full-wave bridge rectifier circuit diagram](docs/06-circuit.webp)
-
-## Components
-
-Each component includes its circuit symbol, physical illustration, pinout and operating principle:
-
-![Component library entry for a silicon diode](docs/07-component.webp)
-
-![Component library overview](docs/04-components.webp)
-
-## 3D circuit assembly
-
-Every component is drawn as a physical part on a bench. The dashed traces show the path of current; use the play/pause and speed controls to inspect conduction:
-
-![Three-dimensional bench assembly of the bridge rectifier](docs/03-bench-3d.webp)
-
-## Mobile
-
-![Compact mobile view of an experiment](docs/05-mobile.webp)
-
----
-
-## Experiments
-
-| No. | Experiment | Highlights |
-| --- | --- | --- |
-| 01 | I–V characteristics of a Si diode | Forward/reverse bias, cut-in voltage, Shockley equation |
-| 02 | Half-wave rectifier | Diode drop, capacitor filter, ripple factor |
-| 03 | Full-wave bridge rectifier | Four-diode bridge, 2f ripple, CVD two-diode drop |
-| 04 | Clipper circuits | Biased positive, negative and combination clippers |
-| 05 | Clamper circuits | Positive, negative and biased DC restoration |
-
----
-
-Made with ❤️ **Shreyas**
+Made by **Shreyas**
