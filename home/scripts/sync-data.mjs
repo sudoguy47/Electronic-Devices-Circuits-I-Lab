@@ -91,7 +91,9 @@ const experiments = expStarts.map((start) => {
   const formulas = formulaStarts.map((m, i, arr) => {
     const seg = formulasText.slice(m.index, arr[i + 1]?.index ?? formulasText.length)
     return {
-      latex: scalar(seg, 'latex') ?? '',
+      // Bundle source stores LaTeX escaped (\\) inside template literals; the
+      // runtime string contains a single backslash. Unescape so KaTeX receives it intact.
+      latex: (scalar(seg, 'latex') ?? '').replace(/\\\\/g, '\\'),
       description: scalar(seg, 'description') ?? ''
     }
   })
