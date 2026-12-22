@@ -63,11 +63,24 @@ home/
 
 ## 4. Performance strategy
 
-- Lazy KaTeX module + stylesheet (largest initial long task removed from critical path).
-- Zero bitmap images on the homepage — technical visuals are inline SVG.
-- Scroll animation engine uses `IntersectionObserver` + a single rAF-throttled scroll handler; parallax limited to desktop fine-pointer viewports.
-- Compiled lab bundle remains a single chunk (static imports in prebuilt output); this is a known limitation documented below.
-- `sw.js` uses network-first for HTML and `/home/` so updates never serve stale entry code; `serve.py` sends `Cache-Control: no-cache` locally.
+- **Lean critical payload:** `catalog.js` (2.1 KB summary) vs lazy `catalog-details.js` (22.8 KB); `svg-primitives.js` + `hero-circuit.js` ship above the fold while `diagrams.js` (lab/concept visuals) is deferred.
+- **Viewport-aware chunks:** critical shell (navbar, hero, overview) renders first; `IntersectionObserver` with `rootMargin: 350px` + a cached-position scroll fallback loads discovery (labs, concepts, math) and interactive (simulation, journey, final CTA, footer) chunks before they enter view, with reserved placeholder heights (CLS = 0). Loaders are idempotent.
+- **Lazy KaTeX:** 253 KB module + 29 KB CSS + woff2 fonts load only when formulas approach the viewport.
+- **Scroll engine:** passive rAF-throttled listener, cached layout measurements (zero `getBoundingClientRect` in scroll), IO-gated parallax active set, `content-visibility: auto` on below-the-fold sections, no `backdrop-filter` on mobile bars, disabled heavy animations on coarse pointers.
+- **Caching:** `sw.js` v3 — network-first for HTML, stale-while-revalidate for `/home/` chunks, cache-first for fingerprinted `/assets/`; `serve.py` sets `immutable` for `/assets/` and `no-cache` elsewhere. App CTA intent prefetches `app.html`.
+- **Lenis smooth scrolling:** `lenis@1.3.32` installed via `package.json` and vendored to `assets/vendor/` (`npm run vendor:lenis`) for static hosting. `home/scripts/smooth-scroll.js` owns **one** Lenis instance and **one** RAF loop, driven by `motion.js` (homepage) and `app-shell.js` (lab app). Wheel smoothing only (`syncTouch: false`) keeps native Android touch momentum; `anchors: true` on the homepage respects `scroll-padding-top`; nested scrollers bypass Lenis; disabled and cleaned up under `prefers-reduced-motion`; `destroy()` registered on `pagehide`. No GSAP/ScrollTrigger is present.
+- Compiled lab bundle remains a single graph (static imports in prebuilt output); its 3 heavy modulepreloads (charts, react-vendor, katex) are kept/deprioritized accordingly — a known limitation documented below.
+
+### Measured results (local Chromium, warm SW, 1360×900)
+| Metric | Before | After |
+| --- | --- | --- |
+| Homepage initial JS | 109 KB / 15 modules | **31 KB / 9 modules** |
+| Homepage initial encoded payload | 154 KB / 21 requests | **76 KB / 15 requests** |
+| Homepage FCP / DCL | 776 ms / 466 ms | **360 ms / 195 ms** |
+| Homepage long tasks / blocking | 4 / 287.9 ms | **1 / 5.1 ms** |
+| Scroll CLS (full page) | — | **0** |
+| Lab app FCP / DCL (unchanged bundle) | 204 ms / 116 ms | **208 ms / 111 ms** |
+| Lighthouse (both entry points) | — | **1.00 / 1.00 / 1.00** |
 
 ## 5. Known limitations & future work
 

@@ -4,7 +4,9 @@
  * - Same bottom navigation used on the homepage (mobile)
  * - Lands directly on #/experiments instead of the dashboard
  */
-(function () {
+import { initSmoothScroll, getLenis, destroySmoothScroll } from './smooth-scroll.js'
+
+;(function () {
   const HOME = './index.html'
   const ARROW = `<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H4m4.5-4.5L4 8l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>`
   const ICONS = {
@@ -51,9 +53,16 @@
     })
   }
 
-  window.addEventListener('hashchange', paint)
+  window.addEventListener('hashchange', () => {
+    paint()
+    getLenis()?.resize()
+  })
   normalizeHash()
   paint()
+
+  // Smooth wheel scrolling without touching native Android touch momentum.
+  initSmoothScroll({ anchors: false })
+  window.addEventListener('pagehide', destroySmoothScroll, { once: true })
 
   // Sidebar brand returns to the homepage
   document.addEventListener('click', (e) => {

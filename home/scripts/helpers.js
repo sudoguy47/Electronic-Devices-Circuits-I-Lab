@@ -1,5 +1,4 @@
 // Shared presentation helpers
-export { math } from './math.js'
 
 export function esc(str = '') {
   return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))

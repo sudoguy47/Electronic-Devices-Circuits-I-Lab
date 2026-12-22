@@ -11,17 +11,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;600;700&family=Crimson+Pro:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link rel="manifest" href="./manifest.json" />
     <title>Electronic Devices & Circuits I Lab</title>
+    <link rel="stylesheet" href="./assets/vendor/lenis.css" />
     <link rel="stylesheet" href="./home/styles/core-tokens.css" />
+    <script>
+      // Land on the Experiments index instead of the dashboard before React mounts.
+      if (!location.hash || location.hash === '#' || location.hash === '#/') {
+        location.replace(location.pathname + location.search + '#/experiments');
+      }
+    </script>
     <script type="module" crossorigin src="./assets/index-B-BBwFMy.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-BLXQ4ufn.js">
     <link rel="modulepreload" crossorigin href="./assets/charts-DXmVLORH.js">
     <link rel="modulepreload" crossorigin href="./assets/react-vendor-NZHZTRH7.js">
-    <link rel="modulepreload" crossorigin href="./assets/katex-Wt2plJ40.js">
     <link rel="stylesheet" crossorigin href="./assets/katex-DMZ4qLFT.css">
     <link rel="stylesheet" crossorigin href="./assets/index-DA_Orv-e.css">
     <link rel="stylesheet" href="./home/styles/app-harmony.css" />
     <link rel="stylesheet" href="./home/styles/app-shell.css" />
-    <script src="./home/scripts/app-shell.js" defer></script>
+    <link rel="stylesheet" href="./home/styles/smooth-scroll.css" />
+    <script type="module" src="./home/scripts/app-shell.js"></script>
     <script src="./home/scripts/app-harmony.js" defer></script>
   </head>
   <body>

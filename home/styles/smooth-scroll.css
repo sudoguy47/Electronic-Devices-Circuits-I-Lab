@@ -1,0 +1,3 @@
+/* Lenis owns smooth scrolling; native CSS smooth must never fight its per-frame scrollTop writes. */
+html.lenis { scroll-behavior: auto !important; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }

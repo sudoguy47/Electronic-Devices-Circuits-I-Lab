@@ -43,6 +43,22 @@ export function observeMath(root = document) {
     hydrateMath(root)
   }, { rootMargin: '400px 0px' })
   nodes.forEach((n) => io.observe(n))
+
+  // Fallback for fast scroll jumps that skip the observer band.
+  // Single layout read, throttled — never read rects for every pending node per frame.
+  let lastCheck = 0
+  const check = () => {
+    const now = performance.now()
+    if (now - lastCheck < 150) return
+    lastCheck = now
+    const first = document.querySelector('.math-pending')
+    if (first && first.getBoundingClientRect().top < window.innerHeight + 400) {
+      window.removeEventListener('scroll', check)
+      hydrateMath(root)
+    }
+  }
+  window.addEventListener('scroll', check, { passive: true })
+  check()
 }
 
 export async function hydrateMath(root = document) {

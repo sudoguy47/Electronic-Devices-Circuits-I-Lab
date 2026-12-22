@@ -1,5 +1,5 @@
-import { ARROW, appRoute, esc, math, pad2 } from '../scripts/helpers.js'
-import { hydrateMath } from '../scripts/math.js'
+import { ARROW, appRoute, esc, pad2 } from '../scripts/helpers.js'
+import { math, hydrateMath } from '../scripts/math.js'
 import { conceptDiagram, conceptKind } from '../scripts/diagrams.js'
 
 export function buildConcepts(labs) {

@@ -23,6 +23,8 @@ The homepage reads `home/data/catalog.js`, generated from the application bundle
 node home/scripts/sync-data.mjs
 ```
 
+Smooth scrolling uses [`lenis`](https://github.com/darkroomengineering/lenis) (`npm install`, then `npm run vendor:lenis` to refresh the vendored static build in `assets/vendor/`). Reduced-motion preferences disable it; native touch momentum is preserved.
+
 ---
 
 ## What you can do

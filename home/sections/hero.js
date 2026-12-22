@@ -1,5 +1,5 @@
 import { ARROW, appRoute, esc } from '../scripts/helpers.js'
-import { heroCircuit } from '../scripts/diagrams.js'
+import { heroCircuit } from '../scripts/hero-circuit.js'
 
 export function renderHero({ course, stats, labs }) {
   const first = labs[0]

@@ -10,13 +10,12 @@
   z-index: 100;
   display: flex;
   align-items: center;
-  background: var(--bg-glass);
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  /* Solid background: backdrop-filter blur repaints every scroll frame (visible jitter on Android). */
+  background: var(--bg-base);
   border-bottom: 1px solid var(--line-faint);
-  transition: background 0.35s var(--ease), border-color 0.35s var(--ease);
+  transition: border-color 0.35s var(--ease);
 }
-.nav.is-scrolled { border-bottom-color: var(--line); background: rgba(8, 13, 19, 0.9); }
+.nav.is-scrolled { border-bottom-color: var(--line); }
 .nav__inner {
   width: var(--shell);
   margin: 0 auto;
@@ -56,8 +55,7 @@
 }
 .nav__drawer {
   position: fixed; inset: var(--nav-h) 0 0 0; z-index: 99;
-  background: rgba(8, 13, 19, 0.98);
-  backdrop-filter: blur(20px);
+  background: var(--bg-base);
   padding: 24px 24px 40px;
   display: flex; flex-direction: column; gap: 4px;
   opacity: 0; pointer-events: none; transform: translateY(-8px);
@@ -168,6 +166,10 @@
 }
 @media (max-width: 720px) {
   body { padding-bottom: 60px; }
+  .nav, .nav__bottom {
+    background: var(--bg-base);
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+  }
   .section__head { grid-template-columns: 1fr; gap: 20px; }
   .section__head-right { justify-self: start; }
   .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px; }

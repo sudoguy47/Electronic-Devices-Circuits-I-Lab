@@ -180,11 +180,40 @@ for (const exp of experiments) {
   exp.simulation.defaults = key ? catalog.defaults[key] : {}
 }
 
-const out = path.join(root, 'home', 'data', 'catalog.js')
-fs.mkdirSync(path.dirname(out), { recursive: true })
-fs.writeFileSync(out, `// Auto-generated from ${bundleFile} by home/scripts/sync-data.mjs\n// Do not edit by hand — update the application bundle and re-run sync-data.mjs.\nexport const catalog = ${JSON.stringify(catalog, null, 2)}\n`)
+// Split into a lean above-the-fold catalog and a lazy-loaded details payload.
+const summary = {
+  generatedFrom: bundleFile,
+  generatedAt: catalog.generatedAt,
+  course: catalog.course,
+  counts: {
+    experiments: experiments.length,
+    theory: experiments.reduce((n, e) => n + e.theory.length, 0),
+    formulas: experiments.reduce((n, e) => n + e.formulas.length, 0),
+    procedures: experiments.reduce((n, e) => n + e.procedureCount, 0),
+    components: library.length,
+    engines: new Set(experiments.map((e) => e.simulation.engineId).filter(Boolean)).size
+  },
+  experiments: experiments.map((e) => ({
+    id: e.id, number: e.number, title: e.title, subtitle: e.subtitle,
+    manualFile: e.manualFile, difficulty: e.difficulty,
+    engineId: e.simulation.engineId
+  }))
+}
+const details = {
+  experiments,
+  library,
+  defaults: catalog.defaults,
+  tabs: catalog.tabs
+}
+
+const dataDir = path.join(root, 'home', 'data')
+fs.mkdirSync(dataDir, { recursive: true })
+const header = `// Auto-generated from ${bundleFile} by home/scripts/sync-data.mjs\n// Do not edit by hand — update the application bundle and re-run sync-data.mjs.\n`
+fs.writeFileSync(path.join(dataDir, 'catalog.js'), header + `export const catalog = ${JSON.stringify(summary, null, 2)}\n`)
+fs.writeFileSync(path.join(dataDir, 'catalog-details.js'), header + `export const catalogDetails = ${JSON.stringify(details)}\n`)
 
 console.log(`Synced ${experiments.length} experiments, ${library.length} components from ${bundleFile}`)
+console.log(`  catalog.js ${(fs.statSync(path.join(dataDir, 'catalog.js')).size / 1024).toFixed(1)} KB · catalog-details.js ${(fs.statSync(path.join(dataDir, 'catalog-details.js')).size / 1024).toFixed(1)} KB`)
 for (const e of experiments) {
   console.log(`  ${String(e.number).padStart(2, '0')} ${e.id} · ${e.simulation.engineId} · ${e.theory.length} theory · ${e.formulas.length} formulas · ${e.components.length} parts`)
 }

@@ -1,0 +1,14 @@
+{
+  "name": "electronic-devices-circuits-i-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Electronic Devices & Circuits I Lab — interactive homepage and hash-routed lab application",
+  "scripts": {
+    "sync-data": "node home/scripts/sync-data.mjs",
+    "serve": "python serve.py 5173",
+    "vendor:lenis": "node home/scripts/vendor-lenis.mjs"
+  },
+  "dependencies": {
+    "lenis": "^1.3.32"
+  }
+}

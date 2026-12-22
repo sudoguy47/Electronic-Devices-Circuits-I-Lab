@@ -1,4 +1,5 @@
 /* Technical SVG illustrations generated from real circuit mathematics. */
+import { grid, axes, label, pad, diodeSymbol } from './svg-primitives.js'
 
 function pathFrom(fn, { x0 = 60, x1 = 540, mid = 240, scale = 110, steps = 280 } = {}) {
   let d = ''
@@ -9,91 +10,6 @@ function pathFrom(fn, { x0 = 60, x1 = 540, mid = 240, scale = 110, steps = 280 }
     d += (i ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1)
   }
   return d
-}
-
-const grid = (x = 40, y = 36, w = 520, h = 408, step = 40) => {
-  let s = `<g opacity="0.5" stroke="#1b2a38" stroke-width="0.7">`
-  for (let i = x; i <= x + w; i += step) s += `<line x1="${i}" y1="${y}" x2="${i}" y2="${y + h}"/>`
-  for (let j = y; j <= y + h; j += step) s += `<line x1="${x}" y1="${j}" x2="${x + w}" y2="${j}"/>`
-  return s + '</g>'
-}
-
-const axes = (ox = 60, oy = 380, ex = 550, ey = 46, accent = '#6BAEE6') => `
-  <g stroke="#415568" stroke-width="1">
-    <line x1="${ox}" y1="${oy}" x2="${ex}" y2="${oy}"/>
-    <line x1="${ox}" y1="${oy}" x2="${ox}" y2="${ey}"/>
-  </g>
-  <text x="${ex}" y="${oy + 16}" text-anchor="end" fill="#788a9c" font-family="JetBrains Mono, monospace" font-size="10">t / V</text>`
-
-const label = (x, y, text, fill = '#788a9c', size = 10, anchor = 'start') =>
-  `<text x="${x}" y="${y}" fill="${fill}" font-family="JetBrains Mono, monospace" font-size="${size}" text-anchor="${anchor}">${text}</text>`
-
-const pad = (x, y, accent = '#6BAEE6', r = 5) =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="#0b141d" stroke="${accent}" stroke-width="1.3"/><circle cx="${x}" cy="${y}" r="1.6" fill="${accent}"/>`
-
-/* Diode symbol rotated for horizontal or vertical use */
-function diodeSymbol(x, y, accent = '#6BAEE6', dir = 'right') {
-  const inner = `
-    <path d="M-12 -10 L-12 10 L10 0 Z" fill="none" stroke="${accent}" stroke-width="1.8" stroke-linejoin="round"/>
-    <line x1="10" y1="-10" x2="10" y2="10" stroke="${accent}" stroke-width="2"/>
-    <line x1="-26" y1="0" x2="-12" y2="0" stroke="${accent}" stroke-width="1.4"/>
-    <line x1="10" y1="0" x2="26" y2="0" stroke="${accent}" stroke-width="1.4"/>`
-  const rot = { right: 0, down: 90, left: 180, up: -90 }[dir] ?? 0
-  return `<g transform="translate(${x} ${y}) rotate(${rot})">${inner}</g>`
-}
-
-/* ==========================================================================
-   Hero: interactive PCB board with signal pulses and a p-n junction
-   ========================================================================== */
-export function heroCircuit() {
-  return `
-  <svg class="hero__stage-svg" viewBox="0 0 600 570" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Interactive printed circuit board with animated electronic signals and a silicon diode">
-    <defs>
-      <radialGradient id="coreGlow"><stop offset="0%" stop-color="#6BAEE6" stop-opacity="0.22"/><stop offset="100%" stop-color="#6BAEE6" stop-opacity="0"/></radialGradient>
-      <marker id="arrowHead" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#6BAEE6"/></marker>
-    </defs>
-    <circle cx="300" cy="275" r="180" fill="url(#coreGlow)"/>
-    ${grid(20, 20, 560, 530, 40)}
-    <!-- outer PCB routing -->
-    <g class="trace-base">
-      <path d="M40 120 H150 L190 160 H300"/>
-      <path d="M40 220 H120 L160 260 H245"/>
-      <path d="M40 420 H150 L200 370 H245"/>
-      <path d="M355 260 H440 L480 220 H560"/>
-      <path d="M355 370 H420 L470 420 H560"/>
-      <path d="M300 160 V95 H480 L520 135 V220"/>
-      <path d="M300 440 V500 H460 L500 460"/>
-      <path d="M150 120 V60 H240"/>
-      <path d="M480 220 V300 H560"/>
-    </g>
-    <!-- animated forward signal paths -->
-    <g>
-      <path class="trace-signal" d="M40 120 H150 L190 160 H300 L355 260 H440 L480 220 H560"/>
-      <path class="trace-signal trace-signal--alt" d="M40 220 H120 L160 260 H245 L300 275 L355 370 H420 L470 420 H560"/>
-      <path class="trace-signal trace-signal--slow" d="M40 420 H150 L200 370 H245 L300 275 L355 260 H440 L480 220 H560"/>
-      <path class="trace-signal trace-signal--alt" d="M300 160 V95 H480 L520 135 V220 H560"/>
-      <path class="trace-signal trace-signal--slow" d="M300 440 V500 H460 L500 460 H560"/>
-    </g>
-    <!-- reverse leakage (faint, shown in reverse bias) -->
-    <path class="trace-signal trace-signal--rev" d="M560 220 H480 L440 260 H355 L300 275 L245 260 H160 L120 220 H40"/>
-    <!-- solder pads -->
-    ${[[40, 120], [40, 220], [40, 420], [560, 220], [560, 420], [560, 300], [240, 60], [500, 460]].map(([x, y]) => pad(x, y)).join('')}
-    <!-- central component package -->
-    <rect x="228" y="206" width="144" height="138" rx="3" fill="#0b141d" stroke="#33485c" stroke-width="1.2"/>
-    <rect x="236" y="214" width="128" height="122" rx="2" fill="none" stroke="#1c2b39" stroke-width="1"/>
-    ${diodeSymbol(300, 275, '#6BAEE6', 'right')}
-    <g class="diode-glow">
-      <circle cx="300" cy="275" r="34" fill="none" stroke="#6BAEE6" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="3 5"/>
-      ${label(300, 325, 'D1 · 1N4007', '#9dd0f8', 9, 'middle')}
-    </g>
-    ${label(146, 108, 'Vs · 0–16 V', '#788a9c', 9)}
-    ${label(446, 448, 'RL · 1 kΩ', '#788a9c', 9)}
-    ${label(62, 200, 'A', '#6BAEE6', 11)}
-    ${label(538, 200, 'K', '#6BAEE6', 11, 'end')}
-    ${label(300, 194, 'p-n JUNCTION', '#4e6072', 9, 'middle')}
-    ${label(40, 540, 'TRACE LAYER 01 · SIGNAL PATH', '#4e6072', 9)}
-    ${label(560, 540, 'VD0 ≈ 0.7 V', '#4e6072', 9, 'end')}
-  </svg>`
 }
 
 /* ==========================================================================

@@ -1,6 +1,10 @@
 /* ==========================================================================
    Scroll-driven motion — intentional, restrained, reduced-motion safe
    ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) { scroll-behavior: smooth; }
+}
+.lazy-slot:empty { contain: layout style paint; }
 
 [data-reveal] {
   opacity: 0;
@@ -13,6 +17,12 @@
 [data-reveal="fade"] { transform: none; }
 [data-reveal="scale"] { transform: scale(0.975); }
 [data-reveal].is-visible { opacity: 1; transform: none; }
+/* Elements with both reveal + parallax: parallax transform must win after reveal (no snap). */
+[data-reveal][data-parallax].is-visible { transform: translate3d(0, var(--parallax, 0px), 0); }
+@media (pointer: coarse) {
+  [data-reveal] { transform: none; }
+  [data-reveal="scale"] { transform: none; }
+}
 
 /* Hero line-by-line text reveal on load */
 .hero__title .line > span {

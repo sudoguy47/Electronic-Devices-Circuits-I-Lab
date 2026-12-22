@@ -85,8 +85,7 @@
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .bias-switch {
-  display: inline-flex; border: 1px solid var(--line-strong); background: rgba(8,13,19,0.86);
-  backdrop-filter: blur(8px);
+  display: inline-flex; border: 1px solid var(--line-strong); background: rgba(8,13,19,0.92);
 }
 .bias-switch button {
   padding: 7px 12px; font-family: var(--font-mono); font-size: 10px;
@@ -563,6 +562,11 @@
   .lab-panel .lab-panel__subtitle[data-clamp="true"] { display: block; }
   .lab-panel__more summary { display: none; }
   .lab-panel__more .lab-panel__tags { margin-top: 0; border-top: 0; padding-top: 0; }
+}
+
+@media (pointer: coarse) {
+  .trace-signal--slow, .journey__signal { animation: none; opacity: 0.5; }
+  .hero__ambient { background: none; }
 }
 
 @media (max-width: 719px) {

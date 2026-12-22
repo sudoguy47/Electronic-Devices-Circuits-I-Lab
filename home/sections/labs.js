@@ -1,4 +1,5 @@
-import { ARROW, appRoute, esc, math, pad2, shortTitle } from '../scripts/helpers.js'
+import { ARROW, appRoute, esc, pad2, shortTitle } from '../scripts/helpers.js'
+import { math } from '../scripts/math.js'
 import { labDiagram } from '../scripts/diagrams.js'
 
 const THEMES = ['#6BAEE6', '#5DD3C4', '#E0AD6A', '#A99BF2', '#7FC8A9', '#E58C8C']
