@@ -11,7 +11,7 @@ export function renderHero({ course, stats, labs }) {
       <div class="hero__copy">
         <div class="hero__eyebrow" data-reveal="fade">
           <span class="rule-dash" aria-hidden="true"></span>
-          <span class="overline">${esc(course.code)} · ${esc(course.institution)}</span>
+          <span class="overline">${esc([course.code, course.institution].filter(Boolean).join(' · '))}</span>
         </div>
         <h1 class="hero__title" id="hero-title">
           <span class="line"><span style="--delay:80ms">Electronics,</span></span>

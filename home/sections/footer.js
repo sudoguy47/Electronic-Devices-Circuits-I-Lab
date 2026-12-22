@@ -14,12 +14,11 @@ export function renderFooter({ course, labs }) {
           </svg>
           <span class="brand__text">
             <span class="brand__name">Electronic Devices &amp; Circuits I</span>
-            <span class="brand__code">${esc(course.code)} · ${esc(course.institution)}</span>
+            <span class="brand__code">${esc([course.code, course.institution].filter(Boolean).join(' · '))}</span>
           </span>
         </a>
         <p style="margin-top:18px;max-width:44ch;color:var(--ink-3);font-size:13px">
-          An interactive laboratory companion for ${esc(course.department)}, ${esc(course.institution)}.
-          Instructor: ${esc(course.instructor)}.
+          An interactive laboratory companion for ${esc(course.title)}. Made by ${esc(course.instructor)}.
         </p>
       </div>
       <div class="footer__col">

@@ -6,9 +6,9 @@ export const catalog = {
   "course": {
     "code": "EEE 242",
     "title": "Electronic Devices & Circuits I Lab",
-    "institution": "Southeast University",
-    "department": "Department of Computer Science & Engineering",
-    "instructor": "Mayukh Mallick"
+    "institution": "",
+    "department": "",
+    "instructor": "Shreyas"
   },
   "counts": {
     "experiments": 5,

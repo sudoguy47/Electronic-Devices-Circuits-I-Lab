@@ -37,7 +37,7 @@ export function renderOverview({ course, stats, labs }) {
         </p>
         <div class="overview__foot" data-reveal style="--delay:160ms">
           <a class="btn btn--ghost btn--sm" href="${appRoute('/manuals')}">Lab Manuals ${ARROW}</a>
-          <span class="chip chip--live">EEE 242 · ${esc(course.instructor)}</span>
+          <span class="chip chip--live">EEE 242 · by ${esc(course.instructor)}</span>
         </div>
       </div>
 
