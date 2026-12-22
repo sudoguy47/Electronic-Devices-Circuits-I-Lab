@@ -1,6 +1,6 @@
 /**
  * Generates home/data/catalog.js from the compiled application bundle.
- * Run: node home/scripts/sync-data.mjs
+ * Run: node scripts/sync-data.mjs
  *
  * The homepage consumes this generated catalog and never assumes a fixed
  * number of experiments, theory topics, or modules.
@@ -9,7 +9,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const assetsDir = path.join(root, 'assets')
 const bundleFile = fs.readdirSync(assetsDir).find((f) => /^index-[A-Za-z0-9_-]+\.js$/.test(f))
 if (!bundleFile) throw new Error('Could not find application bundle in assets/')
@@ -210,7 +210,7 @@ const details = {
 
 const dataDir = path.join(root, 'home', 'data')
 fs.mkdirSync(dataDir, { recursive: true })
-const header = `// Auto-generated from ${bundleFile} by home/scripts/sync-data.mjs\n// Do not edit by hand — update the application bundle and re-run sync-data.mjs.\n`
+const header = `// Auto-generated from ${bundleFile} by scripts/sync-data.mjs\n// Do not edit by hand — update the application bundle and re-run sync-data.mjs.\n`
 fs.writeFileSync(path.join(dataDir, 'catalog.js'), header + `export const catalog = ${JSON.stringify(summary, null, 2)}\n`)
 fs.writeFileSync(path.join(dataDir, 'catalog-details.js'), header + `export const catalogDetails = ${JSON.stringify(details)}\n`)
 
