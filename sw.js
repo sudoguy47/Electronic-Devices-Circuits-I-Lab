@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edc-lab-v3';
+const CACHE_NAME = 'edc-lab-v4';
 const SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', SCOPE).href;
 const MANIFEST_URL = new URL('manifest.json', SCOPE).href;
