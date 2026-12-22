@@ -1,4 +1,4 @@
-const CACHE_NAME = 'edc-lab-v1';
+const CACHE_NAME = 'edc-lab-v2';
 const SCOPE = self.registration.scope;
 const INDEX_URL = new URL('index.html', SCOPE).href;
 const MANIFEST_URL = new URL('manifest.json', SCOPE).href;
@@ -23,7 +23,7 @@ self.addEventListener('fetch', (event) => {
   if (url.origin !== self.location.origin) return;
 
   // Network-first for navigation so a new build never serves a stale entry point.
-  if (event.request.mode === 'navigate' || url.href === INDEX_URL || url.pathname.endsWith('/index.html')) {
+  if (event.request.mode === 'navigate' || url.href === INDEX_URL || url.pathname.endsWith('/index.html') || url.pathname.includes('/home/')) {
     event.respondWith(
       fetch(event.request)
         .then((response) => {

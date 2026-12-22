@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Electronic Devices & Circuits I Lab</title>
+    <script>
+      // Forward legacy path-style URLs (e.g. /experiments/exp03) to the app's hash route.
+      (function () {
+        var parts = location.pathname.split('/');
+        var cut = parts.length - 1;
+        var routes = ['experiments', 'simulator', 'components', 'manuals'];
+        var tail = [];
+        while (cut > 0 && routes.indexOf(parts[cut - 1]) !== -1) {
+          tail.unshift(parts[--cut]);
+        }
+        var base = parts.slice(0, cut).join('/') + '/';
+        location.replace(base + 'app.html#/' + tail.join('/') + location.search);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

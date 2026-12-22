@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Application harmony layer — loaded AFTER the compiled lab stylesheet.
+   Maps the compiled Tailwind palette and primitives onto core-tokens.css so
+   the lab application and immersive homepage share ONE design system,
+   without rebuilding or modifying the compiled application bundle.
+   ========================================================================== */
+body {
+  background-color: var(--bg-base);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Palette utilities -> tokens */
+.bg-bg-base { background-color: var(--bg-base); }
+.bg-bg-surface { background-color: var(--bg-surface); }
+.bg-bg-elevated { background-color: var(--bg-elevated); }
+.bg-accent-blue { background-color: var(--signal); }
+.bg-accent-green { background-color: var(--green); }
+.bg-accent-amber { background-color: var(--amber); }
+.bg-accent-red { background-color: var(--red); }
+.border-bg-border { border-color: var(--line); }
+.border-accent-blue { border-color: var(--signal); }
+.border-accent-green { border-color: var(--green); }
+.border-l-accent-blue { border-left-color: var(--signal); }
+.border-l-accent-green { border-left-color: var(--green); }
+.text-text-primary { color: var(--ink-primary); }
+.text-text-secondary { color: var(--ink-secondary); }
+.text-text-muted { color: var(--ink-muted); }
+.text-accent-blue { color: var(--signal); }
+.text-accent-cyan { color: var(--teal); }
+.text-accent-green { color: var(--green); }
+.text-accent-amber { color: var(--amber); }
+.text-accent-red { color: var(--red); }
+
+/* Shared primitives */
+.card, .card-elevated {
+  background-color: var(--bg-surface);
+  border-color: var(--line);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+}
+.card-elevated { background-color: var(--bg-elevated); }
+.glass {
+  background-color: var(--bg-glass);
+  border-color: var(--line);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.btn-primary, .btn-secondary {
+  min-height: var(--touch-min);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  gap: var(--space-2);
+}
+.btn-primary {
+  background-color: var(--signal);
+  color: var(--ink-inverse);
+  border: 1px solid var(--signal);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-secondary {
+  background-color: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-primary);
+}
+.btn-secondary:hover { border-color: var(--signal); color: var(--signal-bright); }
+.nav-item, .nav-item-active {
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  gap: var(--space-3);
+  font-size: var(--text-sm);
+}
+.nav-item { color: var(--ink-secondary); border-left-color: transparent; }
+.nav-item:hover { color: var(--ink-primary); background-color: var(--bg-surface); }
+.nav-item-active {
+  color: var(--ink-primary);
+  background-color: var(--bg-elevated);
+  border-left-color: var(--signal);
+}
+.tab {
+  border-radius: var(--radius-sm);
+  color: var(--ink-muted);
+  font-size: var(--text-sm);
+}
+.tab:hover { color: var(--ink-primary); }
+.formula-box {
+  background-color: var(--bg-base);
+  border-color: var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--signal);
+  font-family: var(--font-mono);
+}
+.input-field {
+  background-color: var(--bg-base);
+  border-color: var(--line-strong);
+  border-radius: var(--radius-sm);
+  color: var(--ink-primary);
+}
+.input-field:focus { border-color: var(--signal); }
+.overline {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-overline);
+}
+.section-heading { color: var(--ink-primary); font-family: var(--font-display); font-size: 1.4rem; }
+.section-subheading { color: var(--ink-secondary); margin-top: var(--space-1); }
+.badge {
+  border-color: var(--line);
+  color: var(--ink-secondary);
+  border-radius: var(--radius-xs);
+}
+:focus-visible { outline: 2px solid var(--signal-bright); outline-offset: 2px; }
+::selection { background: var(--signal-dim); color: var(--ink-primary); }
+
+/* Touch ergonomics on phones and tablets */
+@media (pointer: coarse) {
+  button, .tab, .btn-primary, .btn-secondary, .nav-item, .nav-item-active,
+  [aria-pressed], [role="button"] {
+    min-height: var(--touch-min);
+  }
+  .tab { padding-inline: var(--space-4); }
+}
+
+/* Avoid overly wide reading areas on very large displays */
+@media (min-width: 1600px) {
+  main > div { max-width: var(--shell-max); margin-inline: auto; }
+}
+
+/* Tablet landscape / small laptop: use horizontal space without crowding */
+@media (min-width: 960px) and (max-width: 1180px) {
+  .card, .card-elevated { padding: var(--space-4); }
+}
+
+/* Clean shell: remove dashboard entry and decorative extras */
+aside a.nav-item[href="#/"] { display: none; }
+aside nav > .overline:first-child { display: none; }
+aside > div:last-child { display: none; }
+header .badge { display: none; }
+
+/* Respect reduced motion consistently */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

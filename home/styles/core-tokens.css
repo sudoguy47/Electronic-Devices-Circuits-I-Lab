@@ -1,0 +1,110 @@
+/* ==========================================================================
+   Core design tokens — SINGLE SOURCE OF TRUTH
+   Shared by the immersive homepage (index.html) and the lab application
+   (app.html). All surfaces, text, controls, spacing and motion derive here.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* Surface scale */
+  --bg-deep: #05090e;
+  --bg-base: #080d13;
+  --bg-surface: #0d151e;
+  --bg-raised: #111b26;
+  --bg-elevated: #17232f;
+  --bg-glass: rgba(8, 13, 19, 0.88);
+
+  /* Ink scale — all body text meets WCAG AA (>=4.5:1) on --bg-raised */
+  --ink-primary: #eef3f8;
+  --ink-secondary: #b2c1d0;
+  --ink-muted: #93a5b7;
+  --ink-subtle: #74889b;
+  --ink-inverse: #061019;
+
+  /* Border & hairline scale */
+  --line-faint: rgba(148, 174, 198, 0.08);
+  --line: rgba(148, 174, 198, 0.16);
+  --line-strong: rgba(148, 174, 198, 0.30);
+
+  /* Accent scale (controlled) */
+  --signal: #6baee6;
+  --signal-bright: #9dd0f8;
+  --signal-dim: rgba(107, 174, 230, 0.14);
+  --teal: #5dd3c4;
+  --amber: #e0ad6a;
+  --violet: #a99bf2;
+  --green: #6fd3a0;
+  --red: #ef8b8b;
+
+  /* Typography */
+  --font-display: 'Crimson Pro', Georgia, serif;
+  --font-body: 'Atkinson Hyperlegible', Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --tracking-overline: 0.14em;
+
+  /* Spacing scale (4px base) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radii */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* Elevation */
+  --shadow-sm: 0 2px 10px -4px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 18px 48px -28px rgba(0, 0, 0, 0.75);
+  --shadow-lg: 0 40px 100px -50px #000;
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-base: 260ms;
+  --dur-slow: 650ms;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Layout constraints & touch ergonomics */
+  --shell-max: 1360px;
+  --shell-narrow: 1120px;
+  --shell-gutter: 18px;
+  --nav-h: 64px;
+  --sidebar-w: 256px;
+  --touch-min: 44px;
+  --reading-max: 68ch;
+}
+
+/* Content-driven breakpoints:
+   480px  small phone (single column, progressive disclosure)
+   720px  large phone / portrait tablet (two-column where useful)
+   960px  tablet landscape / small laptop (adaptive sidebar or split)
+   1240px desktop (full editorial compositions) */
+
+@media (min-width: 720px) {
+  :root { --shell-gutter: 24px; --nav-h: 68px; }
+}
+@media (min-width: 960px) {
+  :root { --shell-gutter: 36px; --nav-h: 72px; }
+}
+@media (min-width: 1240px) {
+  :root { --shell-gutter: 48px; }
+}
+
+/* Shared accessible foundations */
+:focus-visible {
+  outline: 2px solid var(--signal-bright);
+  outline-offset: 2px;
+}
+::selection { background: var(--signal-dim); color: var(--ink-primary); }

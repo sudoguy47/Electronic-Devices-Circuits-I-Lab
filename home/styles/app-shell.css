@@ -1,0 +1,44 @@
+/* Shared shell elements for the lab application — matches the homepage 1:1 */
+
+.app-home-btn {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 16px);
+  right: var(--shell-gutter);
+  z-index: 60;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 38px; padding: 0 16px;
+  background: var(--signal);
+  color: var(--ink-inverse);
+  border: 1px solid var(--signal);
+  border-radius: var(--radius-sm);
+  font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+  transition: background var(--dur-fast) var(--ease-standard);
+}
+.app-home-btn:hover { background: var(--signal-bright); border-color: var(--signal-bright); }
+.app-home-btn svg { width: 15px; height: 15px; flex: none; }
+
+.app-bottom-nav {
+  display: none;
+  position: fixed; inset: auto 0 0 0; z-index: 95;
+  grid-template-columns: repeat(4, 1fr);
+  height: 60px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.app-bottom-item {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 56px;
+  font-family: var(--font-mono); font-size: 9px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-3);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+.app-bottom-item.is-active, .app-bottom-item[aria-current="location"] { color: var(--signal-bright); }
+
+@media (max-width: 719px) {
+  body { padding-bottom: 60px; }
+  .app-bottom-nav { display: grid; }
+  .app-home-btn { top: calc(env(safe-area-inset-top) + 7px); right: 12px; min-height: 34px; padding: 0 12px; }
+}

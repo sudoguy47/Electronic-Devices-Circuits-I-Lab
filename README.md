@@ -4,6 +4,25 @@ An interactive laboratory companion for **EEE 242 — Electronic Devices & Circu
 
 **Live site:** [sudoguy47.github.io/Electronic-Devices-Circuits-I-Lab](https://sudoguy47.github.io/Electronic-Devices-Circuits-I-Lab/)
 
+### Immersive homepage
+
+`index.html` is a standalone scroll-driven showcase that links into the existing laboratory application at `app.html#/…` (the original app bundle and all its routes are unchanged).
+
+Run locally with SPA-friendly serving:
+
+```bash
+python serve.py 5173
+# open http://127.0.0.1:5173/
+```
+
+Design tokens and architectural decisions are documented in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Both entry points share `home/styles/core-tokens.css`; `app.html` layers `home/styles/app-harmony.css` over the compiled lab stylesheet for consistent colors, spacing and touch targets.
+
+The homepage reads `home/data/catalog.js`, generated from the application bundle. After adding a new lab to the app and rebuilding, refresh the catalog with:
+
+```bash
+node home/scripts/sync-data.mjs
+```
+
 ---
 
 ## What you can do
