@@ -3,14 +3,14 @@
 Serves the immersive homepage at / and the existing React application with
 SPA fallback for /experiments, /simulator, /components and /manuals.
 
-    python serve.py [port]
+    python scripts/serve.py [port]
 """
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 APP_ROUTES = ('/experiments', '/simulator', '/components', '/manuals', '/app.html')
 
 

@@ -30,47 +30,47 @@ Change a resistor value and watch the waveform respond. Slide a voltage up and s
 
 ### A laboratory that invites you in
 
-![Homepage hero — Electronics, understood by doing](docs/01-hero.jpg)
+![Homepage hero — Electronics, understood by doing](docs/screenshots/01-hero.jpg)
 
 A scroll through the platform like a product showcase: what it is, why it matters, and where to start — in under a minute.
 
 ### Every lab, presented like it matters
 
-![Lab showcase — I-V Characteristics of Si Diode with key formula](docs/02-labs.jpg)
+![Lab showcase — I-V Characteristics of Si Diode with key formula](docs/screenshots/02-labs.jpg)
 
 Five experiments, each with its own spotlight: the idea, the numbers, and the one formula you must remember — front and center.
 
 ### Concepts that finally make sense
 
-![Concepts — p-n junction and depletion region with Shockley equation](docs/03-concepts.jpg)
+![Concepts — p-n junction and depletion region with Shockley equation](docs/screenshots/03-concepts.jpg)
 
 The physics behind the waveforms: junctions, biasing, ripple, clipping and clamping — explained one clear topic at a time, with the math right there.
 
 ### Simulation that responds to your touch
 
-![Simulation bench — full-wave bridge with live waveform](docs/04-simulation.jpg)
+![Simulation bench — full-wave bridge with live waveform](docs/screenshots/04-simulation.jpg)
 
 This is your playground. Adjust peak voltage, frequency or capacitance and watch output, ripple and measurements update in real time.
 
 ### A path from curious to exam-ready
 
-![Learning journey — follow the signal path](docs/05-journey.jpg)
+![Learning journey — follow the signal path](docs/screenshots/05-journey.jpg)
 
 Discover → understand → explore → experiment → analyze → viva. One guided path, no confusion about what to do next.
 
 ### Inside the lab
 
-![Lab index — all five experiments](docs/07-lab-index.jpg)
+![Lab index — all five experiments](docs/screenshots/07-lab-index.jpg)
 
 Pick an experiment and everything opens up: live simulation, circuit diagram, working principle, theory and the lab sheet — together.
 
-![Experiment bench — full-wave bridge rectifier simulator](docs/08-experiment.jpg)
+![Experiment bench — full-wave bridge rectifier simulator](docs/screenshots/08-experiment.jpg)
 
 Power on/off, tap any component to inspect it, compare theory against the simulated reading, and record your observations — saved automatically.
 
 ### Understand the Circuit. Experience the Science.
 
-![Final call to action](docs/06-final.jpg)
+![Final call to action](docs/screenshots/06-final.jpg)
 
 ---
 
@@ -103,7 +103,7 @@ Plus: a **component library** (symbols, pinouts & working principles for all 8 b
 On your own machine:
 
 ```bash
-python serve.py 5173
+python scripts/serve.py 5173
 # then open http://127.0.0.1:5173/
 ```
 

@@ -1,4 +1,4 @@
-// Auto-generated from index-B-BBwFMy.js by home/scripts/sync-data.mjs
+// Auto-generated from index-B-BBwFMy.js by scripts/sync-data.mjs
 // Do not edit by hand — update the application bundle and re-run sync-data.mjs.
 export const catalog = {
   "generatedFrom": "index-B-BBwFMy.js",
